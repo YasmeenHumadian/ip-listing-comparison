@@ -21,7 +21,7 @@ def main():
     for g, table in result.items():
         save_episodes(config.DERIVED / f"episodes_g{g}.npz", table, info)
     with open(config.DERIVED / "episodes_info.json", "w") as f:
-        json.dump({**info, "seconds": round(time.time() - t0)}, f, indent=1)
+        json.dump(info, f, indent=1)
     print("done", info["n_days"], "days,", info["n_addresses"], "addresses,", round(time.time() - t0), "s")
 
 
