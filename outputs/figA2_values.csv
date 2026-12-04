@@ -1,0 +1,21 @@
+history,threshold,accuracy,recall_of_listed,blocklist_size
+full history to train end,0.1,0.9539,0.9078,247522
+full history to train end,0.2,0.953,0.906,201919
+full history to train end,0.3,0.952,0.904,170716
+full history to train end,0.4,0.9509,0.9018,149996
+full history to train end,0.5,0.9494,0.8987,134704
+full history to train end,0.6,0.9468,0.8935,115743
+full history to train end,0.7,0.9431,0.8862,96557
+full history to train end,0.8,0.9369,0.8737,81587
+full history to train end,0.9,0.9233,0.8466,67149
+full history to train end,1.0,0.865,0.73,47154
+7-day slice,0.1,0.9312,0.8623,73432
+7-day slice,0.2,0.9312,0.8623,73432
+7-day slice,0.3,0.9312,0.8623,73432
+7-day slice,0.4,0.9312,0.8623,73432
+7-day slice,0.5,0.9312,0.8623,73432
+7-day slice,0.6,0.9312,0.8623,73432
+7-day slice,0.7,0.9312,0.8623,73432
+7-day slice,0.8,0.9312,0.8623,73432
+7-day slice,0.9,0.9233,0.8466,67149
+7-day slice,1.0,0.865,0.73,47154

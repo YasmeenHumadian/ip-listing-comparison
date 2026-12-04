@@ -2,7 +2,7 @@
 
 Run from anywhere:   python data/fetch_data.py
 
-It copies one public repository into data/raw/ (never committed to git, about 1.5 GB):
+It copies one public repository, at one fixed commit, into data/raw/ (never committed to git, about 1.5 GB):
   borestad/blocklist-abuseipdb   one list of the worst-offending IPs per day, 2 Nov 2022 onward,
                                  plus a cumulative list with country, ASN and organisation.
 
@@ -17,6 +17,8 @@ from pathlib import Path
 RAW = Path(__file__).resolve().parent / "raw"
 REPO_URL = "https://github.com/borestad/blocklist-abuseipdb"
 TARGET = RAW / "blocklist-abuseipdb"
+# The data repository keeps changing, so the exact commit the results were made from is fixed here.
+PINNED_COMMIT = "20cd412724e391b48502ee4611a3f0334a1a4592"
 
 
 def check_download(target=TARGET):
@@ -32,9 +34,17 @@ def check_download(target=TARGET):
 
 def main():
     RAW.mkdir(parents=True, exist_ok=True)
+    git = lambda *args: subprocess.run(["git", "-C", str(TARGET), *args], check=True)
     if not TARGET.exists():
-        print(f"Downloading {REPO_URL} (about 1.5 GB, this can take several minutes)...")
-        subprocess.run(["git", "clone", "--depth", "1", REPO_URL, str(TARGET)], check=True)
+        print(f"Downloading {REPO_URL} at commit {PINNED_COMMIT[:7]} (about 1.5 GB, this can take several minutes)...")
+        TARGET.mkdir(parents=True)
+        git("init", "-q")
+        git("remote", "add", "origin", REPO_URL)
+        git("fetch", "-q", "--depth", "1", "origin", PINNED_COMMIT)
+        git("checkout", "-q", "FETCH_HEAD")
+    head = subprocess.run(["git", "-C", str(TARGET), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    if head != PINNED_COMMIT:
+        raise RuntimeError(f"data/raw holds commit {head[:7]}, not {PINNED_COMMIT[:7]}; delete data/raw/blocklist-abuseipdb and run again")
     n, first, last = check_download()
     print(f"OK: {n} daily lists, {first} to {last}, in {TARGET}")
 

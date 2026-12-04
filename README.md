@@ -1,6 +1,6 @@
 # IP listing comparison
 
-Code and data notes for the COMP516 Group 4 scoping review, *Wrongly Blocked IP Addresses and Reputation Recovery*.
+Code, tables and figures for the COMP516 Group 4 scoping review, *Wrongly Blocked IP Addresses and Reputation Recovery*.
 
 This repository compares the methods used in the 19 included papers. It invents nothing: no made-up users, policies or detectors. It has three parts.
 
@@ -16,9 +16,11 @@ Real data only: the public daily AbuseIPDB-based lists in [borestad/blocklist-ab
 
 ```
 pip install -r requirements.txt
-python data/fetch_data.py        # about 1.5 GB, not stored in git
-python -m compare.build_reported # Part C table
-python -m pytest
+python data/fetch_data.py        # about 1.5 GB at a fixed commit, not stored in git
+python -m compare.run_all        # builds every table and figure, about 25 minutes
+python -m pytest                 # 31 tests
 ```
+
+The results are in [RESULTS.md](RESULTS.md); the underlying csv files and figures are in `outputs/`.
 
 `paper_notes/` holds the notes taken from each of the 19 papers. `ASSUMPTIONS.md` lists every setting a paper left out and the choice made. `RUN_LOG.md` records what was run and when.

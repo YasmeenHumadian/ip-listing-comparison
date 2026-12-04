@@ -1,0 +1,31 @@
+method,setting,paper_source,paper_accuracy,paper_precision,paper_recall,paper_f1,paper_list_size,ours_accuracy,ours_precision,ours_recall,ours_f1,ours_list_size,new_only_accuracy,new_only_share_of_new_addresses_caught
+Octet-SVM,linear,P07,0.879,0.860,0.880,0.860,"4,160,619,776",0.707,0.708,0.707,0.7066,"1,239,307,406",0.6939,0.7125
+Ex-Octet-SVM,linear,P07,0.879,0.866,0.876,0.846,"4,261,412,864",0.7183,0.7191,0.7183,0.7181,"1,190,822,855",0.7022,0.7124
+Bits-SVM (A/B/C),linear,P07,0.891 / 0.901 / 0.754 (cA / cB / cC),0.880 / 0.896 / 0.780,0.890 / 0.896 / 0.753,0.866 / 0.860 / 0.766,"3,363,706,368 (ensemble)",0.6136,0.6137,0.6136,0.6135,"1,475,410,050",0.6135,0.6204
+Octet-SVM,"rbf, 10,000 training addresses",,,,,,,0.7409,0.7414,0.7409,0.7407,not computed,0.724,0.6957
+Bits-SVM (A/B/C),"rbf, 10,000 training addresses",,,,,,,0.6695,0.67,0.6695,0.6692,not computed,0.6522,0.6074
+GMM-50,alpha = mean density over training addresses,P07,0.902,0.910,0.903,0.903,"829,802",0.5483,0.7256,0.5483,0.4375,"59,552,597",0.544,0.1036
+GMM-150,alpha = mean density over training addresses,P07,0.908,0.943,0.906,0.916,"279,589",0.5136,0.7531,0.5136,0.3627,"43,947",0.5006,0.0012
+Rule BL,/24 with at least 1 listed,P07,0.979,0.979,0.979,0.979,"44,196,608",0.9596,0.9625,0.9596,0.9595,"11,507,513",0.6898,0.3826
+Rule BL,/24 with at least 2 listed,P07,0.651,0.816,0.651,0.651,"7,754,496",0.7198,0.821,0.7198,0.6941,"1,801,188",0.6361,0.2727
+Rule BL,/24 with at least 3 listed,P07,0.563,0.797,0.563,0.530,"2,880,256",0.6694,0.802,0.6694,0.625,"816,811",0.6133,0.2269
+Rule BL,/24 with at least 5 listed,P07,0.508,0.787,0.508,0.450,"990,976",0.6318,0.789,0.6318,0.569,"348,985",0.5899,0.1798
+Rule BL,/24 with at least 7 listed,P07,0.489,0.784,0.489,0.420,"557,056",0.615,0.7834,0.615,0.5429,"220,132",0.5775,0.1551
+Rule BL,/24 with at least 10 listed,P07,0.475,0.782,0.475,0.398,"331,008",0.5996,0.7784,0.5996,0.5183,"140,686",0.5633,0.1266
+Rule BL,/24 with at least 15 listed,P07,0.464,0.781,0.464,0.379,"200,448",0.5821,0.773,0.5821,0.4889,"79,246",0.5495,0.099
+Rule BL,/24 with at least 25 listed,P07,0.453,0.779,0.453,0.361,"133,120",0.563,0.7673,0.563,0.4555,"36,409",0.5346,0.0693
+Rule BL,/24 with at least 50 listed,P07,0.437,0.777,0.437,0.333,"58,624",0.5486,0.7631,0.5486,0.43,"17,692",0.5204,0.0408
+Historical,full history to train end,P11 (no like-for-like figure),,,,,,0.9567,0.9609,0.9567,0.9565,"631,015",0.6909,0.3817
+Relevance decay,"full history to train end, threshold 0.1",P11 (no like-for-like figure),,,,,,0.9539,0.9586,0.9539,0.9537,"247,522",0.6732,0.3463
+Relevance decay,"full history to train end, threshold 0.3",P11 (no like-for-like figure),,,,,,0.952,0.9571,0.952,0.9518,"170,716",0.6606,0.3212
+Relevance decay,"full history to train end, threshold 0.5",P11 (no like-for-like figure),,,,,,0.9494,0.955,0.9494,0.9491,"134,704",0.6422,0.2844
+Relevance decay,"full history to train end, threshold 0.7",P11 (no like-for-like figure),,,,,,0.9431,0.9501,0.9431,0.9427,"96,557",0.598,0.1961
+Relevance decay,"full history to train end, threshold 0.9",P11 (no like-for-like figure),,,,,,0.9233,0.9347,0.9233,0.9226,"67,149",0.5,0.0
+Relevance decay,"full history to train end, threshold 1.0",P11 (no like-for-like figure),,,,,,0.865,0.8949,0.865,0.862,"47,154",0.5,0.0
+Historical,7-day slice,P11 (no like-for-like figure),,,,,,0.9312,0.9408,0.9312,0.9306,"73,432",0.5,0.0
+Relevance decay,"7-day slice, threshold 0.1",P11 (no like-for-like figure),,,,,,0.9312,0.9408,0.9312,0.9306,"73,432",0.5,0.0
+Relevance decay,"7-day slice, threshold 0.3",P11 (no like-for-like figure),,,,,,0.9312,0.9408,0.9312,0.9306,"73,432",0.5,0.0
+Relevance decay,"7-day slice, threshold 0.5",P11 (no like-for-like figure),,,,,,0.9312,0.9408,0.9312,0.9306,"73,432",0.5,0.0
+Relevance decay,"7-day slice, threshold 0.7",P11 (no like-for-like figure),,,,,,0.9312,0.9408,0.9312,0.9306,"73,432",0.5,0.0
+Relevance decay,"7-day slice, threshold 0.9",P11 (no like-for-like figure),,,,,,0.9233,0.9347,0.9233,0.9226,"67,149",0.5,0.0
+Relevance decay,"7-day slice, threshold 1.0",P11 (no like-for-like figure),,,,,,0.865,0.8949,0.865,0.862,"47,154",0.5,0.0
