@@ -1,0 +1,10 @@
+# P18 Lasantha, Tilwari, Maduranga, Abeysekara, Chakraborty, Sharma, "Validating IP Reputation in Cloud Firewall Systems Using ML Driven Signature Generation and Detection Techniques", IEEE IEACon 2024 [file Validating_IP_Reputation_in_Cloud_Firewall...pdf]
+READ: full text (6 pages). Very thin methods; mostly descriptive/marketing prose.
+TASK: validate IP reputation inside AWS WAF: pull IP info from AWS S3/WAF logs, query AbuseIPDB API for abuse confidence score and report counts, use ML (random forest; "OpenAI/NLP" for extraction) to label attacker / not_attacker and generate "dynamic signatures"; push attackers to WAF IP-deny list (Fig 7).
+DATA: "more than 20,000 IP addresses" checked with whitelists/blacklists (p.233); sample table with AbuseIPDB confidence score 100 vs 0 and fields (aws account, region, ip, total reports, is whitelisted, attack probability, class). Labels come from AbuseIPDB abuse confidence -> reputation validated against a reputation score (circular); no independent ground truth.
+METHOD: Fig 1-2: IP collection -> pre-filter (trusted/alert/untrusted) -> reputation check (AbuseIPDB) -> log analysis -> tokenise, vectorise, train/test split -> model (best_model.pkl, best validation accuracy "98 percent") -> signature (AES-256 "digital signature") -> alerts. Random forest named in conclusion ("configuration with the RF algorithms and DL ... 98% accuracy").
+RESULTS: no table of precision/recall/FPR in the text; Fig 5 (overall predictions; "precision close to 1"), Fig 6 correlation matrix; claim of improvement "by a factor of about 80 percent" (unexplained, p.234). BlackEye cited as "reducing wrong blacklistings to less than 15%" (consistent with ~90% reduction).
+LIMITS stated: API rate limits; no error handling if AbuseIPDB is down.
+WRONG BLOCK / RECOVERY: states aim of reducing false positives; no measurement of wrongly blocked IPs and no recovery mechanism.
+Typo/garbled references (font-encoded) at the end of the PDF text.
+RUNNABLE ON PUBLIC DATA: NO (own AWS logs, not public); method not specified well enough to re-implement. Only the abuse-confidence-score idea relates to AbuseIPDB data.

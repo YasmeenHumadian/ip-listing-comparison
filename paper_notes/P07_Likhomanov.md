@@ -1,0 +1,18 @@
+# P07 Likhomanov & Poliukh, "Predicting malicious hosts by blacklisted IPv4 address density estimation", IEEE DESSERT 2020 [file Predicting_malicious_hosts...pdf]
+READ: full text (8 pages).
+TASK: predictive blacklisting = predict which IPv4 addresses will be blacklisted in future using ONLY the address (proximity/density) (p.103-104).
+DATA (own, p.105): malicious = 270,200 unique IPs from 23 open blacklist providers (alienvault, talos, etc.; Appendix A), March 2019 (collected 2019/03/01-04/1); benign = 130,000 IPs from reverse DNS of Alexa Top 1M + 130,000 random IPs never observed malicious. Blacklists ~180,000 IPs/day, only 5-10% totally unique/new (p.105). Dedup across lists (counted once).
+EVALUATION: time-series CV: 7 days train, 3 days test, 3 iterations (train 03/10-03/16, cv 03/17-03/19; 03/13-03/19 -> 03/20-03/22; 03/16-03/22 -> 03/23-03/25). Same split as prior work "for fair comparison".
+METHODS COMPARED (all use IP address only):
+ - Octet-SVM: features from 3 most significant octets, vector length 768 (Chiba et al. [3]); Ex-Octet-SVM: 1280 features incl. octet combinations.
+ - Bits-cA/cB/cC SVM: 32 bit-string features, separate SVM per IPv4 class A/B/C (Kanazawa et al. [5]).
+ - GMM-50 and GMM-150: Gaussian Mixture on the IP address space (PDF estimate), threshold alpha = mean of PDF values over training IPs (eq.1); #components via AIC (55 GMMs tried).
+ - Rule-based baseline "BL N": block whole /24 if it contains >= N blacklisted IPs; N = 1,2,3,5,7,10,15,25,50.
+ - Also reviewed in related work (not run): DAbR (Renjan: ASN, ISP, country, user type, geography; ~70k blacklisted from Talos/hpHosts + ~17k benign from Alexa; acc .776, F1 .780); Niakanlahiji shared-hosting rule (shared host + not known malicious + /24 has >=1 blacklisted IP in last N days); Goldstein k-means/KDE (SBSS) for DDoS sources (53.8M log entries, 1.3M IPs).
+RESULTS Table II (mean of 3 iterations; Accuracy/Precision/Recall/F1): Octet-SVM .879/.860/.880/.860; ExOctet .879/.866/.876/.846; Bits-cA .891/.880/.890/.866; Bits-cB .901/.896/.896/.860; Bits-cC .754/.780/.753/.766; GMM-50 .902/.910/.903/.903; GMM-150 .908/.943/.906/.916.
+Table III predicted-blacklist size (/256 units?): Octet 4,160,619,776; ExOctet 4,261,412,864; Bits ens. 3,363,706,368; GMM-50 829,802; GMM-150 279,589 (real blacklist 270,200). SVMs predict almost whole IPv4 (class imbalance 270,000 = 0.00006 of space) (p.106).
+Table IV (rule baseline vs GMM-150): BL N=1 acc/P/R/F1 .979/.979/.979/.979, size 44,196,608; N=2 .651/.816/.651/.651; N=3 .563/.797/.563/.530; N=5 .508/.787/.508/.450; N=7 .489 /.784/.489/.420; N=10 .475/.782/.475/.398; N=15 .464/.781/.464/.379; N=25 .453/.779/.453/.361; N=50 .437/.777/.437/.333, sizes 7,754,496; 2,880,256; 990,976; 557,056; 331,008; 200,448; 133,120; 58,624; GMM-150 .908/.943/.906/.916 size 279,589. N=1 covers 172,643 /24s; "more than 150 times bigger than real blacklist" (p.107).
+Exp 4: 50.3% of IPs in daily blacklists belong to /24s never in previous blacklists; 90% belong to /24s with <17 already-blacklisted IPs (p.107) -> "proximity-based features are not efficient".
+Inconsistency: abstract says "2-4 times smaller predicted blacklist" and conclusion says "2-4 orders of magnitude smaller" (see Table III: ~4 orders vs SVM; vs N=1 baseline ~158x). Brief already notes abstract/conclusion disagree.
+RECOVERY/WRONG BLOCK: none; but "Internet resources may become innocuous faster than the blacklist provider can re-scan" (p.102); false positives = predicted blacklist size beyond real.
+RUNNABLE ON PUBLIC DATA: YES - all methods need only IPs (+ time split). Our dataset: daily AbuseIPDB-based lists 2022-2026 (borestad repo). Need benign samples (paper: Alexa rDNS + random).
