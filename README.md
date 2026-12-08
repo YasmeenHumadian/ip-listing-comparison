@@ -21,6 +21,8 @@ python -m compare.run_all        # builds every table and figure, about 25 minut
 python -m pytest                 # 31 tests
 ```
 
+After a rerun `git status` may list changed files even though nothing is wrong. On another operating system or numpy version the png files differ byte for byte (fonts), `partB_daily.npz` differs, and the linear-SVM list sizes in Part A move by a few hundred addresses out of about a billion (a handful of /24 blocks sit exactly on the decision boundary). Accuracy, precision, recall and F1 are the same to four decimals, and the Part B csv files are identical. Run `git restore .` to go back to the committed outputs.
+
 The results are in [RESULTS.md](RESULTS.md); the underlying csv files and figures are in `outputs/`.
 
 `paper_notes/` holds the notes taken from each of the 19 papers. `ASSUMPTIONS.md` lists every setting a paper left out and the choice made. `RUN_LOG.md` records what was run and when.
