@@ -17,7 +17,7 @@ ROWS = [
   headline_result="Reused addresses on 53-60% of the 151 lists (p.1, 6); up to 78 users behind one listed NATed address, up to 44 days (p.2, 5, 6); listed addresses removed within 9 days on average, NATed 10, dynamic 3; only 42% of all listed addresses removed within 2 days (p.4, 6)",
   wrong_block="Legitimate users behind a NATed address, or a new user of a previously listed dynamic address",
   recovery="None tested; suggests separate greylists for reused addresses (p.6-8); cites advice to get a new IP address (p.1)",
-  rerun_here="No: needs live crawling and RIPE logs. Its days-on-list figures are recomputed in Part B",
+  rerun_here="Partly: share removed within 2 days is recomputed in Part B; NAT and dynamic-address detection need live crawling and RIPE logs",
   check="53-60% consistent: 61 of 151 lists have no NATed address (60% have one) and 72 of 151 no dynamic address (about 52% have one)"),
  dict(id="P02", paper="Sommese et al. 2025, CNSM", group="Sharing and reuse measurement",
   task="Measure collateral damage and efficacy of Italy's Piracy Shield IP blocking",
