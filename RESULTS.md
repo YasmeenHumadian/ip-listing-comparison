@@ -1,6 +1,6 @@
 # Results
 
-Real data only: AbuseIPDB-based daily worst-offender IPv4 lists, 2 Nov 2022 to 1 Dec 2026 (1,491 lists; see `ASSUMPTIONS.md`). Nothing here measures wrongful blocking: the lists carry no labels for innocent users. Each table sets our number beside what the paper reports.
+Real data only: AbuseIPDB-based daily worst-offender IPv4 lists, 2 Nov 2022 to 1 Dec 2026 (1,491 days, 1,490 daily lists, one missing day carried forward; see `ASSUMPTIONS.md`). Nothing here measures wrongful blocking: the lists carry no labels for innocent users. Each table sets our number beside what the paper reports.
 
 ## Part A. Predicting which addresses get listed (P07's setup, P11's baselines)
 
