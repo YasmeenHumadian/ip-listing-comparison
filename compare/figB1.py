@@ -34,7 +34,7 @@ def main():
             for y in SERIES:
                 for d, v in zip(DAYS, data[g][y]):
                     w.writerow([g, y, d, round(v, 5)])
-    fig, axes = plt.subplots(1, 2, figsize=(6.3, 3.0), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.5), sharey=True)
     titles = {0: "Gap tolerance 0 days", 1: "Gap tolerance 1 day"}
     for ax, g in zip(axes, (0, 1)):
         for y, (col, mk) in SERIES.items():
@@ -54,8 +54,9 @@ def main():
     axes[0].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     h, l = axes[1].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=4, frameon=False, fontsize=7, handlelength=1.6, columnspacing=1.2)
-    fig.tight_layout(pad=0.4, rect=(0, 0.07, 1, 1))
+    fig.tight_layout(pad=0.4, rect=(0, 0.08, 1, 1))
     fig.savefig(config.OUT / "figB1_time_on_list.png", dpi=300)
+    fig.savefig(config.OUT / "figB1_time_on_list.pdf")
 
 
 if __name__ == "__main__":
