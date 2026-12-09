@@ -1,0 +1,9 @@
+method,paper_accuracy,our_accuracy,share_of_new_addresses_caught
+Octet SVM,0.879,0.707,0.7125
+Ex-Octet SVM,0.879,0.7183,0.7124
+Bits SVM,0.891 / 0.901 / 0.754 (cA / cB / cC),0.6136,0.6204
+GMM-50,0.902,0.5483,0.1036
+GMM-150,0.908,0.5136,0.0012
+"/24 rule, N = 1",0.979,0.9596,0.3826
+"Historical, full history",,0.9567,0.3817
+"Historical, 7 days only",,0.9312,0.0

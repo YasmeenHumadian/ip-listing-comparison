@@ -27,6 +27,8 @@ Mean of 9 runs (March 2023, 2024, 2025 x 3 rolling iterations). Accuracy and F1 
 | Relevance decay | 7-day slice, threshold 0.5 | - / 0.9312 | - / 0.9306 | - / 73,432 | 0.0 |
 | Relevance decay | 7-day slice, threshold 1.0 | - / 0.865 | - / 0.862 | - / 47,154 | 0.0 |
 
+![Methods against P07 and new addresses caught](outputs/figA1_methods.png)
+
 ![Relevance decay sweep](outputs/figA2_decay_sweep.png)
 
 ## Part B. How long addresses stay listed, and how often they come back

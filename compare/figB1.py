@@ -9,6 +9,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+matplotlib.rcParams.update({"font.size": 7.5})
+
 from compare import config, partB
 
 SERIES = {2023: ("#257de0", "o"), 2024: ("#f47230", "s"), 2025: ("#00b894", "^")}   # validated slots 1-3
@@ -32,31 +34,28 @@ def main():
             for y in SERIES:
                 for d, v in zip(DAYS, data[g][y]):
                     w.writerow([g, y, d, round(v, 5)])
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True)
-    titles = {0: "Gap tolerance 0 days (every missed day ends an episode)",
-              1: "Gap tolerance 1 day (one missed day is ignored)"}
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 3.0), sharey=True)
+    titles = {0: "Gap tolerance 0 days", 1: "Gap tolerance 1 day"}
     for ax, g in zip(axes, (0, 1)):
         for y, (col, mk) in SERIES.items():
-            ax.plot(DAYS, data[g][y], color=col, lw=2, marker=mk, ms=4, markevery=[0, 1, 6, 13, 29], label=str(y))
-        ax.plot([2], [P01_SHARE_2D], marker="D", color=INK, ms=7, ls="none", label="P01 (2 days)")
-        ax.annotate("P01: 42% within 2 days", (2, P01_SHARE_2D), xytext=(6, 0.18), color=INK, fontsize=9,
+            ax.plot(DAYS, data[g][y], color=col, lw=1.6, marker=mk, ms=3.5, markevery=[0, 1, 6, 13, 29], label=str(y))
+        ax.plot([2], [P01_SHARE_2D], marker="D", color=INK, ms=5.5, ls="none", label="Ramanathan et al. (2020a)")
+        ax.annotate("42% within 2 days", (2, P01_SHARE_2D), xytext=(9, 0.22), color=INK, fontsize=7.5,
                     arrowprops=dict(arrowstyle="-", color=MUTED, lw=1))
-        ax.set_title(titles[g], fontsize=10, color=INK, loc="left")
+        ax.set_title(titles[g], fontsize=8.5, color=INK, loc="left")
         ax.set_xlim(1, 30.5); ax.set_ylim(0, 1)
-        ax.set_xlabel("Days on list (episode length)", color=MUTED)
+        ax.set_xlabel("Days on list", color=MUTED)
         ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
         ax.spines["left"].set_color(GRID); ax.spines["bottom"].set_color(MUTED)
         ax.tick_params(colors=MUTED)
-    axes[0].set_ylabel("Share of episodes ended within d days", color=MUTED)
+    axes[0].set_ylabel("Share of episodes ended", color=MUTED)
     axes[0].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     h, l = axes[1].get_legend_handles_labels()
-    axes[1].legend(h, l, title="Start year", frameon=False, loc="lower right", fontsize=9, title_fontsize=9)
-    fig.text(0.01, 0.005, "Completed episodes only (episodes open on 2 Nov 2022 or on 1 Dec 2026 left out). "
-             "AbuseIPDB worst-offender daily lists, 1 day resolution.", fontsize=8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
-    fig.savefig(config.OUT / "figB1_time_on_list.png", dpi=200)
+    fig.legend(h, l, loc="lower center", ncol=4, frameon=False, fontsize=7, handlelength=1.6, columnspacing=1.2)
+    fig.tight_layout(pad=0.4, rect=(0, 0.07, 1, 1))
+    fig.savefig(config.OUT / "figB1_time_on_list.png", dpi=300)
 
 
 if __name__ == "__main__":

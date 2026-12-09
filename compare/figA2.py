@@ -9,6 +9,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+matplotlib.rcParams.update({"font.size": 7.5})
+
 from compare import config
 from compare.partA import THRESHOLDS
 
@@ -28,29 +30,27 @@ def main():
         for label, v in vals.items():
             for thr, r in v:
                 w.writerow([label, thr, r["accuracy"], r["recall_pos"], r["predicted_list_size_mean"]])
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.0))
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.8))
     for label, (col, mk, name) in SERIES.items():
         x = [t for t, _ in vals[label]]
-        axes[0].plot(x, [float(r["accuracy"]) for _, r in vals[label]], color=col, lw=2, marker=mk, ms=5, label=name)
-        axes[1].plot(x, [float(r["predicted_list_size_mean"]) for _, r in vals[label]], color=col, lw=2, marker=mk, ms=5, label=name)
+        axes[0].plot(x, [float(r["accuracy"]) for _, r in vals[label]], color=col, lw=1.6, marker=mk, ms=4, label=name)
+        axes[1].plot(x, [float(r["predicted_list_size_mean"]) for _, r in vals[label]], color=col, lw=1.6, marker=mk, ms=4, label=name)
     axes[0].set_ylabel("Accuracy (mean of 9 runs)", color=MUTED)
     axes[0].set_ylim(0.5, 1.0)
     axes[1].set_ylabel("Addresses on the blocklist", color=MUTED)
     axes[1].set_yscale("log")
-    axes[0].set_title("Accuracy by threshold", fontsize=10, color=INK, loc="left")
-    axes[1].set_title("Blocklist size by threshold", fontsize=10, color=INK, loc="left")
+    axes[0].set_title("Accuracy by threshold", fontsize=8.5, color=INK, loc="left")
+    axes[1].set_title("Blocklist size by threshold", fontsize=8.5, color=INK, loc="left")
     for ax in axes:
-        ax.set_xlabel("Relevance threshold (listed on the last training day = 1)", color=MUTED)
+        ax.set_xlabel("Relevance threshold", color=MUTED)
         ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
         ax.spines["left"].set_color(GRID); ax.spines["bottom"].set_color(MUTED)
         ax.tick_params(colors=MUTED)
-    axes[0].legend(frameon=False, fontsize=9, loc="lower left")
-    fig.text(0.01, 0.005, "Relevance = 2^-(days since last listed / 30), as in P11. Test: addresses listed in the 3 days after training "
-             "plus the same number of never-listed random addresses.", fontsize=8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
-    fig.savefig(config.OUT / "figA2_decay_sweep.png", dpi=200)
+    axes[0].legend(frameon=False, fontsize=7, loc="lower left")
+    fig.tight_layout(pad=0.4)
+    fig.savefig(config.OUT / "figA2_decay_sweep.png", dpi=300)
 
 
 if __name__ == "__main__":

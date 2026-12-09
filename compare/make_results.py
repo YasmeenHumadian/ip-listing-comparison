@@ -37,6 +37,8 @@ Mean of 9 runs (March 2023, 2024, 2025 x 3 rolling iterations). Accuracy and F1 
 
 {md_table(["Method", "Setting", "Accuracy: P07 / ours", "F1: P07 / ours", "List size: P07 / ours", "Caught (new only)"], a_rows)}
 
+![Methods against P07 and new addresses caught](outputs/figA1_methods.png)
+
 ![Relevance decay sweep](outputs/figA2_decay_sweep.png)
 
 ## Part B. How long addresses stay listed, and how often they come back
